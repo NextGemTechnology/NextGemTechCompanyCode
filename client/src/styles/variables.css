@@ -1,0 +1,141 @@
+/* ===================================================
+   NEXTGEM-TECHNOLOGY DESIGN SYSTEM TOKENS
+   Dark Mode (Default) & Light Mode Luxury Theme
+   =================================================== */
+
+:root {
+  /* Fonts & Typography */
+  --font-main: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Surfaces & Backgrounds - Dark (Obsidian Cosmic) */
+  --bg: #08060f;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #150d2c 0%, #08060f 70%);
+  --bg2: #0e091b;
+  --bg3: #140d25;
+  --panel: #120b22;
+  --panel-hover: #191030;
+  --panel-elevated: #1e1338;
+  --glass-bg: rgba(14, 9, 27, 0.75);
+  --glass-border: rgba(235, 210, 255, 0.12);
+
+  /* Typography Colors */
+  --text: #fbf8ff;
+  --text-secondary: #b6a7c7;
+  --text-muted: #796b8c;
+  --text-inverse: #08060f;
+
+  /* Borders & Dividers */
+  --line: rgba(235, 210, 255, 0.09);
+  --line-strong: rgba(235, 210, 255, 0.18);
+  --line-hover: rgba(168, 85, 247, 0.4);
+
+  /* Primary Brand Accent (Amethyst / Violet) */
+  --purple: #9d51ff;
+  --purple-hover: #b06eff;
+  --purple-glow: rgba(157, 81, 255, 0.28);
+  --purple-subtle: rgba(157, 81, 255, 0.12);
+  --primary-gradient: linear-gradient(135deg, #7c22e8 0%, #9d51ff 50%, #c084fc 100%);
+  --primary-gradient-hover: linear-gradient(135deg, #8b34f5 0%, #ab69ff 50%, #d09eff 100%);
+
+  /* Secondary Luxury Accent (Amber Gold) */
+  --gold: #f59e0b;
+  --gold-hover: #fbbf24;
+  --gold-glow: rgba(245, 158, 11, 0.22);
+  --gold-subtle: rgba(245, 158, 11, 0.12);
+  --gold-gradient: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #fde68a 100%);
+
+  /* Dual Brand Gradient */
+  --brand-gradient: linear-gradient(135deg, #fbbf24 0%, #c084fc 50%, #818cf8 100%);
+  --brand-gradient-text: linear-gradient(90deg, #fde047 0%, #f59e0b 30%, #c084fc 70%, #93c5fd 100%);
+
+  /* Status Colors */
+  --good: #10b981;
+  --good-bg: rgba(16, 185, 129, 0.14);
+  --good-border: rgba(16, 185, 129, 0.35);
+  --danger: #f43f5e;
+  --danger-bg: rgba(244, 63, 94, 0.14);
+  --danger-border: rgba(244, 63, 94, 0.35);
+  --warning: #f59e0b;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --info: #38bdf8;
+  --info-bg: rgba(56, 189, 248, 0.14);
+
+  /* Shadows & Elevations */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--line);
+  --shadow-lg: 0 20px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--line);
+  --shadow-glow: 0 12px 40px -8px var(--purple-glow), 0 0 0 1px var(--line-hover);
+  --shadow-gold-glow: 0 12px 40px -8px var(--gold-glow);
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.18s ease;
+  --transition-normal: all 0.28s var(--ease-spring);
+  --transition-slow: all 0.45s var(--ease-spring);
+}
+
+/* ===================================================
+   LIGHT MODE TOKENS (Crisp Porcelain Luxury)
+   =================================================== */
+
+:root[data-theme='light'] {
+  --bg: #faf7fd;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #efe6fc 0%, #faf7fd 70%);
+  --bg2: #f2ecfa;
+  --bg3: #e9deff;
+  --panel: #ffffff;
+  --panel-hover: #fbf9ff;
+  --panel-elevated: #f5edff;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(90, 50, 130, 0.12);
+
+  --text: #170d24;
+  --text-secondary: #574868;
+  --text-muted: #7f6e91;
+  --text-inverse: #ffffff;
+
+  --line: rgba(75, 40, 110, 0.1);
+  --line-strong: rgba(75, 40, 110, 0.2);
+  --line-hover: rgba(124, 58, 237, 0.45);
+
+  --purple: #7c22e8;
+  --purple-hover: #6a13d1;
+  --purple-glow: rgba(124, 34, 232, 0.18);
+  --purple-subtle: rgba(124, 34, 232, 0.08);
+  --primary-gradient: linear-gradient(135deg, #6b17cf 0%, #8b37f5 100%);
+  --primary-gradient-hover: linear-gradient(135deg, #5b11b5 0%, #7c22e8 100%);
+
+  --gold: #b45309;
+  --gold-hover: #92400e;
+  --gold-glow: rgba(180, 83, 9, 0.15);
+  --gold-subtle: rgba(180, 83, 9, 0.08);
+  --gold-gradient: linear-gradient(135deg, #92400e 0%, #d97706 100%);
+
+  --brand-gradient-text: linear-gradient(90deg, #b45309 0%, #7c22e8 50%, #2563eb 100%);
+
+  --good: #059669;
+  --good-bg: rgba(5, 150, 105, 0.1);
+  --good-border: rgba(5, 150, 105, 0.25);
+  --danger: #e11d48;
+  --danger-bg: rgba(225, 29, 72, 0.1);
+  --danger-border: rgba(225, 29, 72, 0.25);
+  --warning: #d97706;
+  --warning-bg: rgba(217, 119, 6, 0.1);
+  --info: #0284c7;
+  --info-bg: rgba(2, 132, 199, 0.1);
+
+  --shadow-sm: 0 2px 8px rgba(78, 45, 96, 0.06);
+  --shadow-md: 0 10px 30px -10px rgba(78, 45, 96, 0.12), 0 0 0 1px var(--line);
+  --shadow-lg: 0 20px 50px -15px rgba(78, 45, 96, 0.16), 0 0 0 1px var(--line);
+  --shadow-glow: 0 12px 35px -8px var(--purple-glow), 0 0 0 1px var(--line-hover);
+  --shadow-gold-glow: 0 12px 35px -8px var(--gold-glow);
+}

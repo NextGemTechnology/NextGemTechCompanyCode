@@ -1,0 +1,119 @@
+NEXTGEM-TECHNOLOGY/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── .env.example
+├── .gitignore
+├── DEPLOYMENT.md
+├── LICENSE
+├── PROJECT_STRUCTURE.txt
+├── README.md
+├── SECURITY.md
+├── docker-compose.yml
+├── client/
+│   ├── public/
+│   │   ├── favicon.png
+│   │   ├── nextgem-logo.jpg
+│   │   ├── robots.txt
+│   │   └── sitemap.xml
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── admin/
+│   │   │   │   ├── ProjectModal.jsx
+│   │   │   │   └── TwoFactorSetupModal.jsx
+│   │   │   └── common/
+│   │   │       ├── AnimatedBackground.jsx
+│   │   │       ├── ConfirmModal.jsx
+│   │   │       ├── Footer.jsx
+│   │   │       ├── Header.jsx
+│   │   │       ├── LoadingSpinner.jsx
+│   │   │       ├── PageHeader.jsx
+│   │   │       ├── ProtectedRoute.jsx
+│   │   │       └── ThemeToggle.jsx
+│   │   ├── config/
+│   │   │   ├── constants.js
+│   │   │   └── site.config.js
+│   │   ├── context/
+│   │   │   ├── AuthContext.jsx
+│   │   │   └── ThemeContext.jsx
+│   │   ├── pages/
+│   │   │   ├── About.jsx
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   ├── AdminLogin.jsx
+│   │   │   ├── Careers.jsx
+│   │   │   ├── Contact.jsx
+│   │   │   ├── Home.jsx
+│   │   │   ├── Legal.jsx
+│   │   │   ├── NotFound.jsx
+│   │   │   ├── Products.jsx
+│   │   │   ├── Projects.jsx
+│   │   │   └── Services.jsx
+│   │   ├── services/
+│   │   │   ├── admin.service.js
+│   │   │   ├── api.js
+│   │   │   ├── auth.service.js
+│   │   │   └── public.service.js
+│   │   ├── styles/
+│   │   │   ├── admin.css
+│   │   │   ├── base.css
+│   │   │   ├── components.css
+│   │   │   ├── index.css
+│   │   │   ├── layout.css
+│   │   │   ├── pages.css
+│   │   │   ├── responsive.css
+│   │   │   └── variables.css
+│   │   ├── utils/
+│   │   │   ├── copyrightProtection.js
+│   │   │   └── helpers.js
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── .env.example
+│   ├── Dockerfile
+│   ├── index.html
+│   ├── nginx.conf
+│   ├── package.json
+│   └── vite.config.js
+└── server/
+    ├── src/
+    │   ├── config/
+    │   │   ├── constants.js
+    │   │   ├── db.js
+    │   │   └── env.js
+    │   ├── controllers/
+    │   │   ├── adminController.js
+    │   │   ├── authController.js
+    │   │   └── publicController.js
+    │   ├── middleware/
+    │   │   ├── auth.js
+    │   │   ├── errorHandler.js
+    │   │   ├── notFound.js
+    │   │   ├── rateLimiter.js
+    │   │   ├── upload.js
+    │   │   └── validate.js
+    │   ├── models/
+    │   │   ├── Admin.js
+    │   │   ├── Application.js
+    │   │   ├── Contact.js
+    │   │   ├── Project.js
+    │   │   └── Subscriber.js
+    │   ├── routes/
+    │   │   ├── adminRoutes.js
+    │   │   ├── authRoutes.js
+    │   │   ├── index.js
+    │   │   └── publicRoutes.js
+    │   ├── services/
+    │   │   ├── otpService.js
+    │   │   └── tokenService.js
+    │   ├── app.js
+    │   ├── seedAdmin.js
+    │   └── server.js
+    ├── test/
+    │   └── api.test.js
+    ├── uploads/
+    │   ├── projects/
+    │   │   └── .gitkeep
+    │   └── resumes/
+    │       └── .gitkeep
+    ├── .env.example
+    ├── Dockerfile
+    └── package.json

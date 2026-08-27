@@ -1,0 +1,470 @@
+/* ===================================================
+   BASE & RESET STYLES
+   =================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.65;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ===================================================
+   INTERACTIVE CURSOR ANIMATION & GLOW SYSTEM
+   =================================================== */
+
+/* Ambient Cursor Spotlight Glow (Follows cursor across the whole screen) */
+.cursor-spotlight-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    var(--purple-glow) 0%,
+    rgba(157, 81, 255, 0.12) 30%,
+    rgba(245, 158, 11, 0.05) 50%,
+    transparent 70%
+  );
+  opacity: 0.65;
+  mix-blend-mode: screen;
+  will-change: transform, width, height, opacity;
+  transition: width 0.35s var(--ease-spring), height 0.35s var(--ease-spring), opacity 0.35s ease;
+}
+
+.cursor-spotlight-glow.hovered {
+  width: 640px;
+  height: 640px;
+  opacity: 0.88;
+  background: radial-gradient(
+    circle,
+    var(--purple-glow) 0%,
+    rgba(157, 81, 255, 0.18) 35%,
+    rgba(245, 158, 11, 0.08) 55%,
+    transparent 75%
+  );
+}
+
+:root[data-theme='light'] .cursor-spotlight-glow {
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  background: radial-gradient(
+    circle,
+    rgba(124, 34, 232, 0.16) 0%,
+    rgba(217, 119, 6, 0.08) 40%,
+    transparent 70%
+  );
+}
+
+:root[data-theme='light'] .cursor-spotlight-glow.hovered {
+  opacity: 0.55;
+  width: 600px;
+  height: 600px;
+}
+
+/* Custom Interactive Cursor Dot & Ring */
+.cursor-interactive-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px var(--gold), 0 0 20px var(--purple);
+  will-change: transform, width, height, border, background-color;
+  transition: width 0.22s var(--ease-spring), height 0.22s var(--ease-spring), border 0.22s ease, background-color 0.22s ease;
+}
+
+.cursor-interactive-dot.hovered {
+  width: 32px;
+  height: 32px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 16px var(--gold-glow);
+}
+
+/* ===================================================
+   ANIMATED THEME BACKGROUND & MOUSE PARALLAX
+   =================================================== */
+
+.animated-bg-wrapper {
+  position: fixed;
+  inset: -50px;
+  width: calc(100vw + 100px);
+  height: calc(100vh + 100px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background-color: var(--bg);
+  transition: background-color 0.4s ease;
+}
+
+/* Dynamic Animated Cyber/Tech Dot Mesh with Mouse Reactivity */
+.animated-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0);
+  background-size: 40px 40px;
+  opacity: 0.85;
+  animation: gridDrift 45s linear infinite;
+  mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0.4) 100%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+.parallax-grid {
+  transform: translate3d(calc(var(--cursor-shift-x, 0px) * -0.6), calc(var(--cursor-shift-y, 0px) * -0.6), 0);
+  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Aurora Orb */
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  -webkit-filter: blur(100px);
+  opacity: 0.68;
+  will-change: transform, opacity;
+}
+
+/* Multi-depth Parallax Response to Cursor Movement */
+.parallax-depth-1 {
+  transform: translate3d(calc(var(--cursor-shift-x, 0px) * 1.6), calc(var(--cursor-shift-y, 0px) * 1.6), 0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.parallax-depth-2 {
+  transform: translate3d(calc(var(--cursor-shift-x, 0px) * -1.8), calc(var(--cursor-shift-y, 0px) * -1.8), 0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.parallax-depth-3 {
+  transform: translate3d(calc(var(--cursor-shift-x, 0px) * 1.3), calc(var(--cursor-shift-y, 0px) * 1.3), 0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.parallax-depth-4 {
+  transform: translate(-50%, -50%) translate3d(calc(var(--cursor-shift-x, 0px) * -0.9), calc(var(--cursor-shift-y, 0px) * -0.9), 0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Orb 1: Violet/Amethyst Cosmic Light (Top Left) */
+.orb-purple {
+  width: min(680px, 60vw);
+  height: min(680px, 60vw);
+  background: radial-gradient(circle, var(--purple-glow) 0%, rgba(157, 81, 255, 0.16) 50%, transparent 80%);
+  top: -15%;
+  left: -10%;
+  animation: auroraFloat1 22s ease-in-out infinite alternate;
+}
+
+/* Orb 2: Warm Amber/Gold Cosmic Light (Top Right) */
+.orb-gold {
+  width: min(580px, 50vw);
+  height: min(580px, 50vw);
+  background: radial-gradient(circle, var(--gold-glow) 0%, rgba(245, 158, 11, 0.14) 50%, transparent 80%);
+  top: 10%;
+  right: -8%;
+  animation: auroraFloat2 26s ease-in-out infinite alternate;
+}
+
+/* Orb 3: Cyan/Indigo Ethereal Light (Bottom Center/Left) */
+.orb-cyan {
+  width: min(620px, 55vw);
+  height: min(620px, 55vw);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(56, 189, 248, 0.12) 50%, transparent 80%);
+  bottom: -15%;
+  left: 20%;
+  animation: auroraFloat3 30s ease-in-out infinite alternate;
+}
+
+/* Orb 4: Center Breathing Ambient Glow */
+.orb-center {
+  width: min(520px, 45vw);
+  height: min(520px, 45vw);
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.16) 0%, transparent 75%);
+  top: 45%;
+  left: 45%;
+  animation: auroraPulse 14s ease-in-out infinite alternate;
+}
+
+/* Diagonal Shooting Aurora Light Beam */
+.aurora-beam {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 45%,
+    rgba(157, 81, 255, 0.04) 49%,
+    rgba(245, 158, 11, 0.05) 50%,
+    rgba(157, 81, 255, 0.04) 51%,
+    transparent 55%
+  );
+  opacity: 0.7;
+  animation: beamSlide 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Light Mode Adaptations */
+:root[data-theme='light'] .aurora-orb {
+  opacity: 0.45;
+  filter: blur(110px);
+  -webkit-filter: blur(110px);
+}
+
+:root[data-theme='light'] .orb-purple {
+  background: radial-gradient(circle, rgba(124, 34, 232, 0.16) 0%, transparent 70%);
+}
+
+:root[data-theme='light'] .orb-gold {
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.14) 0%, transparent 70%);
+}
+
+:root[data-theme='light'] .orb-cyan {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%);
+}
+
+:root[data-theme='light'] .aurora-beam {
+  opacity: 0.4;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--purple);
+}
+
+/* Typography Base */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+h1 {
+  font-size: clamp(38px, 5.5vw, 64px);
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -0.03em;
+}
+
+h3 {
+  font-size: clamp(18px, 2.2vw, 22px);
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+button, input, textarea, select {
+  font-family: var(--font-main);
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+::selection {
+  background: var(--purple);
+  color: #ffffff;
+}
+
+/* Keyframe Animations */
+@keyframes gridDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 40px;
+  }
+}
+
+@keyframes auroraFloat1 {
+  0% {
+    margin-top: 0;
+    margin-left: 0;
+  }
+  50% {
+    margin-top: 35px;
+    margin-left: 45px;
+  }
+  100% {
+    margin-top: -25px;
+    margin-left: -30px;
+  }
+}
+
+@keyframes auroraFloat2 {
+  0% {
+    margin-top: 0;
+    margin-right: 0;
+  }
+  50% {
+    margin-top: -40px;
+    margin-right: 40px;
+  }
+  100% {
+    margin-top: 30px;
+    margin-right: -25px;
+  }
+}
+
+@keyframes auroraFloat3 {
+  0% {
+    margin-bottom: 0;
+    margin-left: 0;
+  }
+  50% {
+    margin-bottom: 45px;
+    margin-left: -35px;
+  }
+  100% {
+    margin-bottom: -30px;
+    margin-left: 30px;
+  }
+}
+
+@keyframes auroraPulse {
+  0% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0.38;
+  }
+}
+
+@keyframes beamSlide {
+  0% {
+    transform: translate3d(-30%, -30%, 0);
+  }
+  50% {
+    transform: translate3d(15%, 15%, 0);
+  }
+  100% {
+    transform: translate3d(-30%, -30%, 0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(0.5deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb,
+  .animated-grid-overlay,
+  .aurora-beam,
+  .cursor-spotlight-glow,
+  .cursor-interactive-dot {
+    animation: none !important;
+  }
+}

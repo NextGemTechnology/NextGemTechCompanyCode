@@ -1,0 +1,56 @@
+# ===================================================
+# NEXTGEM-TECHNOLOGY - Repository Ignore List
+# ===================================================
+
+# Environment Secrets (NEVER COMMIT SENSITIVE KEYS)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+server/.env
+client/.env
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Production Builds
+dist/
+dist-ssr/
+build/
+*.local
+
+# User Uploads & Media Files (Protected Client & Candidate Data)
+server/uploads/*
+!server/uploads/resumes/
+!server/uploads/resumes/.gitkeep
+!server/uploads/projects/
+!server/uploads/projects/.gitkeep
+server/uploads/resumes/*
+!server/uploads/resumes/.gitkeep
+server/uploads/projects/*
+!server/uploads/projects/.gitkeep
+
+# OS & Editor Metadata
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Temporary Test Files & Caches
+.cache/
+.vite/
+*.tmp
+*.log
