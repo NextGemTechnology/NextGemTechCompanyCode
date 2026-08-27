@@ -52,5 +52,6 @@ Thumbs.db
 # Temporary Test Files & Caches
 .cache/
 .vite/
+.firebase/
 *.tmp
 *.log
