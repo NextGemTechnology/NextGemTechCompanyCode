@@ -1,8 +1,8 @@
-import path from 'path';
 import Project from '../models/Project.js';
 import Contact from '../models/Contact.js';
 import Application from '../models/Application.js';
 import Subscriber from '../models/Subscriber.js';
+import { uploadToStorage } from '../services/storageService.js';
 
 export async function healthCheck(req, res) {
   res.json({
@@ -32,7 +32,7 @@ export async function submitContact(req, res, next) {
   try {
     const { name, email, phone, company, subject, message } = req.body;
 
-    const attachmentUrl = req.file ? `/uploads/resumes/${path.basename(req.file.path)}` : '';
+    const attachmentUrl = req.file ? await uploadToStorage(req.file, 'resumes') : '';
 
     const contact = await Contact.create({
       name: name.trim(),
@@ -62,7 +62,7 @@ export async function submitApplication(req, res, next) {
       return res.status(400).json({ success: false, message: 'Resume document is required.' });
     }
 
-    const resumeUrl = `/uploads/resumes/${path.basename(req.file.path)}`;
+    const resumeUrl = await uploadToStorage(req.file, 'resumes');
 
     const application = await Application.create({
       name: name.trim(),

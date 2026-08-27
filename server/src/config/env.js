@@ -43,5 +43,13 @@ export const config = {
     get maxBytes() {
       return this.maxMb * 1024 * 1024;
     }
+  },
+  cloudinary: {
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
+    apiKey: process.env.CLOUDINARY_API_KEY || '',
+    apiSecret: process.env.CLOUDINARY_API_SECRET || '',
+    get isConfigured() {
+      return Boolean(this.cloudName && this.apiKey && this.apiSecret);
+    }
   }
 };

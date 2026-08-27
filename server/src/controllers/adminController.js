@@ -1,21 +1,8 @@
-import path from 'path';
-import fs from 'fs';
 import Project from '../models/Project.js';
 import Contact from '../models/Contact.js';
 import Application from '../models/Application.js';
 import Subscriber from '../models/Subscriber.js';
-
-function safelyDeleteFile(relativeUrl) {
-  if (!relativeUrl || !relativeUrl.startsWith('/uploads/')) return;
-  try {
-    const fullPath = path.resolve('.' + relativeUrl);
-    if (fs.existsSync(fullPath)) {
-      fs.unlinkSync(fullPath);
-    }
-  } catch (err) {
-    console.warn(`Could not delete file ${relativeUrl}:`, err.message);
-  }
-}
+import { uploadToStorage, deleteFromStorage } from '../services/storageService.js';
 
 export async function getDashboard(req, res, next) {
   try {
@@ -81,7 +68,7 @@ export async function createProject(req, res, next) {
       ? technologies.split(',').map(t => t.trim()).filter(Boolean).slice(0, 25)
       : Array.isArray(technologies) ? technologies : [];
 
-    const imageUrl = req.file ? `/uploads/projects/${path.basename(req.file.path)}` : '';
+    const imageUrl = req.file ? await uploadToStorage(req.file, 'projects') : '';
 
     const project = await Project.create({
       title: title.trim(),
@@ -144,9 +131,9 @@ export async function updateProject(req, res, next) {
 
     if (req.file) {
       if (project.imageUrl) {
-        safelyDeleteFile(project.imageUrl);
+        await deleteFromStorage(project.imageUrl);
       }
-      project.imageUrl = `/uploads/projects/${path.basename(req.file.path)}`;
+      project.imageUrl = await uploadToStorage(req.file, 'projects');
     }
 
     await project.save();
@@ -193,7 +180,7 @@ export async function deleteProject(req, res, next) {
     }
 
     if (project.imageUrl) {
-      safelyDeleteFile(project.imageUrl);
+      await deleteFromStorage(project.imageUrl);
     }
 
     res.json({
@@ -228,7 +215,7 @@ export async function deleteContact(req, res, next) {
     }
 
     if (contact.attachmentUrl) {
-      safelyDeleteFile(contact.attachmentUrl);
+      await deleteFromStorage(contact.attachmentUrl);
     }
 
     res.json({
@@ -263,7 +250,7 @@ export async function deleteApplication(req, res, next) {
     }
 
     if (application.resumeUrl) {
-      safelyDeleteFile(application.resumeUrl);
+      await deleteFromStorage(application.resumeUrl);
     }
 
     res.json({

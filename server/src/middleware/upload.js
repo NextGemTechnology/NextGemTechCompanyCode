@@ -40,8 +40,15 @@ function createFileFilter(allowedMimes, allowedExtensions, errorMessage) {
   };
 }
 
+function getStorage(folderName) {
+  if (config.cloudinary.isConfigured) {
+    return multer.memoryStorage();
+  }
+  return createStorage(folderName);
+}
+
 export const resumeUpload = multer({
-  storage: createStorage('resumes'),
+  storage: getStorage('resumes'),
   limits: {
     fileSize: config.upload.maxBytes,
     files: 1
@@ -54,7 +61,7 @@ export const resumeUpload = multer({
 });
 
 export const projectUpload = multer({
-  storage: createStorage('projects'),
+  storage: getStorage('projects'),
   limits: {
     fileSize: config.upload.maxBytes,
     files: 1
