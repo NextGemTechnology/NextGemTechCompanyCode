@@ -10,8 +10,10 @@ import {
   ALLOWED_IMAGE_EXTENSIONS
 } from '../config/constants.js';
 
+const uploadsDirectory = path.resolve(process.cwd(), 'uploads');
+
 function createStorage(folderName) {
-  const uploadDir = path.resolve('uploads', folderName);
+  const uploadDir = path.join(uploadsDirectory, folderName);
   if (!fs.existsSync(uploadDir)) {
     fs.mkdirSync(uploadDir, { recursive: true });
   }

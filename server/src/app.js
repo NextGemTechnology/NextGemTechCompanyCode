@@ -10,14 +10,14 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
-// Trust proxy for rate limiting behind reverse proxies (Nginx, Cloudflare, etc.)
+// Trust proxy for rate limiting behind reverse proxies (Nginx, Cloudflare, Render, etc.)
 app.set('trust proxy', 1);
 
 // Security Headers with Helmet
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
-    contentSecurityPolicy: false // Allows flexible API usage
+    contentSecurityPolicy: false
   })
 );
 
@@ -25,7 +25,6 @@ app.use(
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (mobile apps, curl, server-to-server)
       if (!origin) return callback(null, true);
 
       const isAllowed =
@@ -53,14 +52,16 @@ app.use(
 app.use(express.json({ limit: '200kb' }));
 app.use(express.urlencoded({ extended: false, limit: '200kb' }));
 
-// Static file serving for uploads with directory traversal protection
+// Serve uploaded files (resumes, project images) statically before API routes
+const uploadsDirectory = path.resolve(process.cwd(), 'uploads');
 app.use(
   '/uploads',
   (req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Access-Control-Allow-Origin', '*');
     next();
   },
-  express.static(path.resolve('uploads'), {
+  express.static(uploadsDirectory, {
     dotfiles: 'deny',
     index: false
   })

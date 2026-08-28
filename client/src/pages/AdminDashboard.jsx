@@ -29,6 +29,8 @@ import { companyConfig } from '../config/site.config.js';
 export function AdminDashboard() {
   const { token, admin, logout } = useAuth();
 
+  const getItemId = (item) => item?._id || item?.id || '';
+
   const [activeTab, setActiveTab] = useState('dashboard');
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState({ type: '', message: '' });
@@ -382,67 +384,71 @@ export function AdminDashboard() {
                 </div>
               ) : (
                 <div className="admin-list">
-                  {projects.map((proj) => (
-                    <div className="admin-item" key={proj._id}>
-                      {proj.imageUrl && (
-                        <img
-                          src={getAssetUrl(proj.imageUrl)}
-                          alt={proj.title}
-                          style={{ width: '100px', height: '65px', objectFit: 'cover', borderRadius: '6px' }}
-                        />
-                      )}
-                      <div className="admin-item-content">
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                          <h3>{proj.title}</h3>
-                          <span
-                            className={`badge ${
-                              proj.status === 'Production'
-                                ? 'status-production'
-                                : proj.status === 'Beta'
-                                ? 'status-beta'
-                                : 'status-dev'
-                            }`}
-                          >
-                            {proj.status}
-                          </span>
+                  {projects.map((proj) => {
+                    const projId = getItemId(proj);
+                    return (
+                      <div className="admin-item" key={projId || proj.title}>
+                        {proj.imageUrl && (
+                          <img
+                            src={getAssetUrl(proj.imageUrl)}
+                            alt={proj.title || 'Project'}
+                            style={{ width: '100px', height: '65px', objectFit: 'cover', borderRadius: '6px' }}
+                          />
+                        )}
+                        <div className="admin-item-content">
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                            <h3>{proj.title || 'N/A'}</h3>
+                            <span
+                              className={`badge ${
+                                proj.status === 'Production'
+                                  ? 'status-production'
+                                  : proj.status === 'Beta'
+                                  ? 'status-beta'
+                                  : 'status-dev'
+                              }`}
+                            >
+                              {proj.status || 'Dev'}
+                            </span>
+                            <code className="id-chip">{projId ? projId.substring(0, 10) + '...' : 'N/A'}</code>
+                          </div>
+                          <small>
+                            Status: {(proj.visibility || 'draft').toUpperCase()} &bull; Updated: {formatDate(proj.updatedAt || proj.createdAt)}
+                          </small>
+                          <p>{proj.shortDescription || 'N/A'}</p>
                         </div>
-                        <small>
-                          Status: {proj.visibility.toUpperCase()} &bull; Updated: {formatDate(proj.updatedAt)}
-                        </small>
-                        <p>{proj.shortDescription}</p>
+
+                        <div className="admin-item-actions">
+                          <button
+                            className={`toggle-btn ${proj.visibility || 'draft'}`}
+                            onClick={() => handleToggleProjectVisibility(projId)}
+                            title={`Click to switch to ${proj.visibility === 'published' ? 'draft' : 'published'}`}
+                          >
+                            {proj.visibility === 'published' ? <Eye size={13} /> : <EyeOff size={13} />}
+                            {proj.visibility || 'draft'}
+                          </button>
+
+                          <button
+                            className="btn ghost small"
+                            onClick={() => {
+                              setEditingProject(proj);
+                              setProjectModalOpen(true);
+                            }}
+                            aria-label="Edit project"
+                          >
+                            <Edit2 size={14} />
+                          </button>
+
+                          <button
+                            className="btn danger small"
+                            onClick={() => promptDelete('project', projId, proj.title || 'Project')}
+                            aria-label="Delete project"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
                       </div>
-
-                      <div className="admin-item-actions">
-                        <button
-                          className={`toggle-btn ${proj.visibility}`}
-                          onClick={() => handleToggleProjectVisibility(proj._id)}
-                          title={`Click to switch to ${proj.visibility === 'published' ? 'draft' : 'published'}`}
-                        >
-                          {proj.visibility === 'published' ? <Eye size={13} /> : <EyeOff size={13} />}
-                          {proj.visibility}
-                        </button>
-
-                        <button
-                          className="btn ghost small"
-                          onClick={() => {
-                            setEditingProject(proj);
-                            setProjectModalOpen(true);
-                          }}
-                          aria-label="Edit project"
-                        >
-                          <Edit2 size={14} />
-                        </button>
-
-                        <button
-                          className="btn danger small"
-                          onClick={() => promptDelete('project', proj._id, proj.title)}
-                          aria-label="Delete project"
-                        >
-                          <Trash2 size={14} />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </>
@@ -452,7 +458,7 @@ export function AdminDashboard() {
           {activeTab === 'contacts' && (
             <>
               <div className="admin-header">
-                <h1>Client Inquiries</h1>
+                <h1>Client Inquiries ({contacts.length})</h1>
               </div>
 
               {loading ? (
@@ -464,41 +470,47 @@ export function AdminDashboard() {
                 </div>
               ) : (
                 <div className="admin-list">
-                  {contacts.map((item) => (
-                    <div className="admin-item" key={item._id}>
-                      <div className="admin-item-content">
-                        <h3>{item.name} &bull; {item.subject}</h3>
-                        <small>
-                          {item.email} &bull; {item.phone} &bull; {item.company ? `Company: ${item.company} • ` : ''}{formatDate(item.createdAt)}
-                        </small>
-                        <p>{item.message}</p>
-                        {item.attachmentUrl && (
-                          <div style={{ marginTop: '12px' }}>
-                            <a
-                              href={getAssetUrl(item.attachmentUrl)}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="btn ghost small"
-                              style={{ display: 'inline-flex', gap: '6px' }}
-                            >
-                              <Download size={13} />
-                              View Attachment
-                            </a>
+                  {contacts.map((item) => {
+                    const itemId = getItemId(item);
+                    return (
+                      <div className="admin-item" key={itemId || item.email}>
+                        <div className="admin-item-content">
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
+                            <h3>{item.name || 'N/A'} &bull; {item.subject || 'N/A'}</h3>
+                            <code className="id-chip">{itemId ? itemId.substring(0, 10) + '...' : 'N/A'}</code>
                           </div>
-                        )}
-                      </div>
+                          <small>
+                            Email: {item.email || 'N/A'} &bull; Phone: {item.phone || 'N/A'} &bull; {item.company ? `Company: ${item.company} • ` : ''}Date: {formatDate(item.createdAt)}
+                          </small>
+                          <p>{item.message || 'N/A'}</p>
+                          {item.attachmentUrl && (
+                            <div style={{ marginTop: '12px' }}>
+                              <a
+                                href={getAssetUrl(item.attachmentUrl)}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="btn ghost small"
+                                style={{ display: 'inline-flex', gap: '6px' }}
+                              >
+                                <Download size={13} />
+                                View Attachment
+                              </a>
+                            </div>
+                          )}
+                        </div>
 
-                      <div className="admin-item-actions">
-                        <button
-                          className="btn danger small"
-                          onClick={() => promptDelete('contact', item._id, `${item.name}'s inquiry`)}
-                          aria-label="Delete inquiry"
-                        >
-                          <Trash2 size={14} />
-                        </button>
+                        <div className="admin-item-actions">
+                          <button
+                            className="btn danger small"
+                            onClick={() => promptDelete('contact', itemId, `${item.name || 'Client'}'s inquiry`)}
+                            aria-label="Delete inquiry"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </>
@@ -508,7 +520,7 @@ export function AdminDashboard() {
           {activeTab === 'applications' && (
             <>
               <div className="admin-header">
-                <h1>Job Applications</h1>
+                <h1>Job Applications ({applications.length})</h1>
               </div>
 
               {loading ? (
@@ -520,42 +532,48 @@ export function AdminDashboard() {
                 </div>
               ) : (
                 <div className="admin-list">
-                  {applications.map((app) => (
-                    <div className="admin-item" key={app._id}>
-                      <div className="admin-item-content">
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <h3>{app.name}</h3>
-                          <span className="badge status-dev">{app.role}</span>
+                  {applications.map((app) => {
+                    const appId = getItemId(app);
+                    return (
+                      <div className="admin-item" key={appId || app.email}>
+                        <div className="admin-item-content">
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '6px' }}>
+                            <h3>{app.name || 'N/A'}</h3>
+                            <span className="badge status-dev">{app.role || 'N/A'}</span>
+                            <code className="id-chip">{appId ? appId.substring(0, 10) + '...' : 'N/A'}</code>
+                          </div>
+                          <small>
+                            Email: {app.email || 'N/A'} &bull; Phone: {app.phone || 'N/A'} &bull; Submitted: {formatDate(app.createdAt)}
+                          </small>
+                          <p>{app.message || 'N/A'}</p>
+                          {app.resumeUrl && (
+                            <div style={{ marginTop: '12px' }}>
+                              <a
+                                href={getAssetUrl(app.resumeUrl)}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="btn ghost small"
+                                style={{ display: 'inline-flex', gap: '6px' }}
+                              >
+                                <Download size={13} />
+                                Download Resume / CV
+                              </a>
+                            </div>
+                          )}
                         </div>
-                        <small>
-                          {app.email} &bull; {app.phone} &bull; Submitted: {formatDate(app.createdAt)}
-                        </small>
-                        <p>{app.message}</p>
-                        <div style={{ marginTop: '12px' }}>
-                          <a
-                            href={getAssetUrl(app.resumeUrl)}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn ghost small"
-                            style={{ display: 'inline-flex', gap: '6px' }}
-                          >
-                            <Download size={13} />
-                            Download Resume
-                          </a>
-                        </div>
-                      </div>
 
-                      <div className="admin-item-actions">
-                        <button
-                          className="btn danger small"
-                          onClick={() => promptDelete('application', app._id, `${app.name}'s application`)}
-                          aria-label="Delete application"
-                        >
-                          <Trash2 size={14} />
-                        </button>
+                        <div className="admin-item-actions">
+                          <button
+                            className="btn danger small"
+                            onClick={() => promptDelete('application', appId, `${app.name || 'Candidate'}'s application`)}
+                            aria-label="Delete application"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </>
@@ -565,7 +583,7 @@ export function AdminDashboard() {
           {activeTab === 'subscribers' && (
             <>
               <div className="admin-header">
-                <h1>Newsletter Subscribers</h1>
+                <h1>Newsletter Subscribers ({subscribers.length})</h1>
               </div>
 
               {loading ? (
@@ -575,25 +593,46 @@ export function AdminDashboard() {
                   <h2>No newsletter subscribers yet.</h2>
                 </div>
               ) : (
-                <div className="admin-list">
-                  {subscribers.map((sub) => (
-                    <div className="admin-item" key={sub._id}>
-                      <div className="admin-item-content">
-                        <h3>{sub.email}</h3>
-                        <small>Subscribed on {formatDate(sub.subscribedAt || sub.createdAt)}</small>
-                      </div>
-
-                      <div className="admin-item-actions">
-                        <button
-                          className="btn danger small"
-                          onClick={() => promptDelete('subscriber', sub._id, sub.email)}
-                          aria-label="Remove subscriber"
-                        >
-                          <Trash2 size={14} />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+                <div className="admin-table-wrapper">
+                  <table className="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Subscriber ID (_id)</th>
+                        <th>Email Address</th>
+                        <th>Subscribed Date</th>
+                        <th style={{ textAlign: 'right' }}>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {subscribers.map((sub) => {
+                        const subId = getItemId(sub);
+                        return (
+                          <tr key={subId || sub.email}>
+                            <td>
+                              <code className="id-chip">{subId ? subId.substring(0, 12) + '...' : 'N/A'}</code>
+                            </td>
+                            <td>
+                              <strong style={{ color: 'var(--fg)' }}>{sub.email || 'N/A'}</strong>
+                            </td>
+                            <td>
+                              <span style={{ color: 'var(--muted)', fontSize: '13px' }}>
+                                {formatDate(sub.subscribedAt || sub.createdAt)}
+                              </span>
+                            </td>
+                            <td style={{ textAlign: 'right' }}>
+                              <button
+                                className="btn danger small"
+                                onClick={() => promptDelete('subscriber', subId, sub.email || 'Subscriber')}
+                                aria-label="Remove subscriber"
+                              >
+                                <Trash2 size={14} />
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
                 </div>
               )}
             </>
