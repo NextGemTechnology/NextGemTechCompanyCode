@@ -41,6 +41,7 @@ export function App() {
           <Route path="/refund-policy" element={<Legal type="refund" />} />
           <Route path="/copyright" element={<Legal type="copyright" />} />
           <Route path="/admin" element={<AdminRouteHandler />} />
+          <Route path="/admin/*" element={<AdminRouteHandler />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
