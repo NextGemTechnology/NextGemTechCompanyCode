@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, AlertCircle } from 'lucide-react';
+import { CheckCircle2, AlertCircle, UploadCloud } from 'lucide-react';
 import { PageHeader } from '../components/common/PageHeader.jsx';
 import { companyConfig, careerRoles } from '../config/site.config.js';
 import { publicService } from '../services/public.service.js';
@@ -57,8 +57,8 @@ export function Careers() {
       <section className="section alt">
         <div className="container split">
           <div>
-            <label>Apply Now</label>
-            <h2>Internship & opportunity application.</h2>
+            <label className="section-label">Apply Now</label>
+            <h2>Internship & engineering opportunity application.</h2>
             <p>
               Opportunities may be paid or unpaid depending on the specific role, project scope, and terms communicated before onboarding.
             </p>

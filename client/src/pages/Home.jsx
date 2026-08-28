@@ -11,7 +11,9 @@ import {
   Cpu,
   Layers,
   Zap,
-  Globe
+  Globe,
+  Terminal,
+  CheckCircle2
 } from 'lucide-react';
 import { companyConfig, servicesCatalog } from '../config/site.config.js';
 import { publicService } from '../services/public.service.js';
@@ -40,9 +42,9 @@ export function Home() {
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <label>
+            <label className="hero-eyebrow">
               <Sparkles size={13} />
-              {companyConfig.tagline}
+              <span>{companyConfig.tagline}</span>
             </label>
             <h1>
               Build scalable.<br />
@@ -52,15 +54,15 @@ export function Home() {
             <p>{companyConfig.desc}</p>
             <div className="actions">
               <Link className="btn large" to="/services">
-                Explore services <ArrowRight size={17} />
+                Explore engineering services <ArrowRight size={17} />
               </Link>
               <Link className="btn ghost large" to="/projects">
-                View projects
+                View client portfolio
               </Link>
             </div>
             <div className="trust">
               <ShieldCheck size={17} />
-              <span>Enterprise Grade &bull; Secure Systems &bull; 99.9% Performance Mindset</span>
+              <span>Enterprise Grade &bull; Secure Systems &bull; 99.9% Performance SLA</span>
             </div>
           </div>
 
@@ -69,7 +71,7 @@ export function Home() {
               <img src="/nextgem-logo.jpg" alt="NEXTGEM-TECHNOLOGY Brand Visual" />
               <div className="logo-hero-chips">
                 <span><Cpu size={12} style={{ display: 'inline', verticalAlign: '-1px', marginRight: '4px' }} />Java Spring Boot</span>
-                <span><Layers size={12} style={{ display: 'inline', verticalAlign: '-1px', marginRight: '4px' }} />React 18</span>
+                <span><Layers size={12} style={{ display: 'inline', verticalAlign: '-1px', marginRight: '4px' }} />React 18 & Vite</span>
                 <span><Zap size={12} style={{ display: 'inline', verticalAlign: '-1px', marginRight: '4px' }} />AI Agents</span>
                 <span><Globe size={12} style={{ display: 'inline', verticalAlign: '-1px', marginRight: '4px' }} />Cloud DevOps</span>
               </div>
@@ -78,13 +80,13 @@ export function Home() {
         </div>
       </section>
 
-      {/* Stats Section */}
+      {/* Stats Ribbon */}
       <section className="container stats">
         {[
-          ['2026', 'Founded'],
-          ['Beta', 'HireMind-AI'],
-          ['Remote', 'Distributed team'],
-          ['Full Stack', 'End-to-end delivery']
+          ['2026', 'Founded & Launched'],
+          ['Beta', 'HireMind-AI Platform'],
+          ['100%', 'Remote & Distributed'],
+          ['Full Stack', 'End-to-End Delivery']
         ].map(([stat, label]) => (
           <div key={label}>
             <b>{stat}</b>
@@ -93,38 +95,38 @@ export function Home() {
         ))}
       </section>
 
-      {/* Pillars Section */}
+      {/* Engineering Pillars Section */}
       <section className="section container">
-        <label>What we solve</label>
-        <h2>Engineering beyond basic development.</h2>
+        <label className="section-label">Engineering Pillars</label>
+        <h2>Built for stability, performance, and long-term scale.</h2>
         <div className="features">
           <article>
             <div className="feature-icon-wrapper">
               <Code2 size={24} />
             </div>
-            <h3>Application Engineering</h3>
-            <p>Enterprise web applications, robust backend microservices and bespoke software built for maintainability and scale.</p>
+            <h3>Enterprise App Engineering</h3>
+            <p>Modern React 18 web applications, robust Node & Spring Boot microservices engineered for maintainability and speed.</p>
           </article>
           <article>
             <div className="feature-icon-wrapper">
               <Database size={24} />
             </div>
-            <h3>Database Performance</h3>
-            <p>Schema design, intelligent indexing, query optimization and performance tuning for heavy data loads.</p>
+            <h3>Database & Query Performance</h3>
+            <p>Schema design, index tuning, concurrency control and query optimization for high-throughput MongoDB & SQL workloads.</p>
           </article>
           <article>
             <div className="feature-icon-wrapper">
               <BrainCircuit size={24} />
             </div>
-            <h3>AI Integration</h3>
-            <p>LLMs, intelligent AI agents, and workflow automations integrated into practical business operations.</p>
+            <h3>Intelligent AI Integration</h3>
+            <p>LLM orchestration, autonomous AI agents, and practical workflow automation integrated seamlessly into core platforms.</p>
           </article>
           <article>
             <div className="feature-icon-wrapper">
               <Gauge size={24} />
             </div>
-            <h3>Scale & Reliability</h3>
-            <p>Architectural decisions focused on high concurrency, cloud deployment, security, and low latency.</p>
+            <h3>Reliability & Cloud DevOps</h3>
+            <p>Containerized deployments, zero-downtime architecture, security hardening, and low-latency global delivery.</p>
           </article>
         </div>
       </section>
@@ -132,8 +134,8 @@ export function Home() {
       {/* Featured Services Preview */}
       <section className="section alt">
         <div className="container">
-          <label>Services</label>
-          <h2>From interface to infrastructure.</h2>
+          <label className="section-label">Capabilities</label>
+          <h2>From user interface to backend infrastructure.</h2>
           <div className="cards">
             {servicesCatalog.slice(0, 6).map((s) => (
               <article key={s.title}>
@@ -151,23 +153,25 @@ export function Home() {
       {/* Flagship Product: HireMind-AI */}
       <section className="section container product">
         <div>
-          <label>Flagship Product</label>
+          <label className="section-label">Flagship Product</label>
           <h2>
             HireMind-<span>AI</span>
           </h2>
           <p>
-            Our beta-stage AI-powered recruitment and HR platform, engineered with a robust Java Spring Boot backend and React + Vite frontend.
+            Our beta-stage AI recruitment and talent platform engineered with an enterprise Java Spring Boot backend and React + Vite frontend.
           </p>
-          <Link className="btn" to="/products">
-            Explore HireMind-AI <ArrowRight size={16} />
-          </Link>
+          <div style={{ marginTop: '20px', marginBottom: '25px' }}>
+            <Link className="btn" to="/products">
+              Explore HireMind-AI <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
         <div className="terminal">
           {[
-            ['Frontend Architecture', 'React 18 + Modern Vite'],
+            ['Frontend Architecture', 'React 18 + Vite + Modern CSS Tokens'],
             ['Backend Infrastructure', 'Java Spring Boot & JPA / Hibernate'],
-            ['Cloud Architecture', 'Microservice-ready & Containerized'],
-            ['Release Lifecycle', 'Beta Platform']
+            ['Cloud Architecture', 'Microservice-Ready & Containerized'],
+            ['Release Status', 'Active Beta Platform']
           ].map(([k, v]) => (
             <div key={k}>
               <small>{k}</small>
@@ -177,12 +181,12 @@ export function Home() {
         </div>
       </section>
 
-      {/* Featured Projects Preview (if any published) */}
+      {/* Featured Projects Preview (if published) */}
       {projects.length > 0 && (
         <section className="section alt">
           <div className="container">
-            <label>Projects</label>
-            <h2>Recently published work.</h2>
+            <label className="section-label">Client Portfolio</label>
+            <h2>Recently published engineering projects.</h2>
             <div className="projects">
               {projects.slice(0, 3).map((p) => (
                 <article key={p._id}>

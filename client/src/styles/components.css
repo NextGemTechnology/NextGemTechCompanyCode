@@ -4,24 +4,22 @@
 
 /* Buttons */
 .btn {
-  position: relative;
-  border: 0;
-  border-radius: var(--radius-md);
-  padding: 12px 22px;
-  background: var(--primary-gradient);
-  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  font-weight: 700;
-  font-size: 13.5px;
-  letter-spacing: -0.01em;
-  box-shadow: 0 8px 24px -4px var(--purple-glow);
-  transition: var(--transition-normal);
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  overflow: hidden;
+  border: 1px solid transparent;
+  transition: var(--transition-fast);
+  background: var(--primary-gradient);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
 }
 
 .btn::before {

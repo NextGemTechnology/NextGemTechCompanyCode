@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, Target, Users, Zap } from 'lucide-react';
 import { PageHeader } from '../components/common/PageHeader.jsx';
 import { companyConfig } from '../config/site.config.js';
 
@@ -31,10 +31,10 @@ export function About() {
           <img src="/nextgem-logo.jpg" alt="NEXTGEM Technology Logo" />
         </div>
         <div>
-          <label>Our approach</label>
-          <h2>Practical engineering with a performance mindset.</h2>
+          <label className="section-label">Engineering Methodology</label>
+          <h2>Practical development with a performance mindset.</h2>
           <p>
-            We work across modern web development, scalable backend systems, database architecture, AI integration, and DevOps. Our goal is to engineer software that excels in production today without making tomorrow's growth unnecessarily difficult or expensive.
+            We specialize in web development, scalable backend microservices, database performance tuning, AI integration, and Cloud DevOps. Our goal is to engineer software that excels in production today without making future growth difficult or expensive.
           </p>
           <div className="checks">
             {corePillars.map((item) => (

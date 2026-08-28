@@ -83,7 +83,7 @@ export function Footer() {
 
         <div>
           <h4>Stay Updated</h4>
-          <p>Occasional engineering breakthroughs, architecture patterns, and product updates.</p>
+          <p>Engineering insights, architecture benchmarks, and platform updates.</p>
           <form className="newsletter" onSubmit={handleSubscribe}>
             <input
               type="email"

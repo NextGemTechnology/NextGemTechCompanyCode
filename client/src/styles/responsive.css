@@ -2,8 +2,17 @@
    RESPONSIVE LAYOUT & BREAKPOINTS
    =================================================== */
 
-@media (max-width: 1080px) {
-  .hero-grid,
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .logo-hero {
+    order: -1;
+  }
+
   .split,
   .product,
   .admin-login {
@@ -11,9 +20,6 @@
     gap: 45px;
   }
 
-  .logo-hero {
-    order: -1;
-  }
 
   .logo-hero-card {
     max-width: 440px;

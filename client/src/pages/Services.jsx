@@ -11,9 +11,9 @@ export function Services() {
   return (
     <>
       <PageHeader
-        eyebrow="Our Services"
+        eyebrow="Capabilities & Services"
         title="Software engineering from application to database."
-        text="Modern frontend development, AI integration, robust backend systems, database performance tuning and automated cloud deployment."
+        text="Modern React frontend systems, AI agent integrations, robust backend microservices, database performance tuning, and containerized cloud deployment."
       />
 
       <section className="section container cards">

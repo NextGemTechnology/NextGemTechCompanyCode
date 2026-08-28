@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Mail, Phone, MapPin, CheckCircle2, AlertCircle, Send } from 'lucide-react';
+import { Mail, MapPin, Clock, CheckCircle2, AlertCircle } from 'lucide-react';
 import { PageHeader } from '../components/common/PageHeader.jsx';
 import { companyConfig } from '../config/site.config.js';
 import { publicService } from '../services/public.service.js';
@@ -23,56 +23,48 @@ export function Contact() {
 
     try {
       const res = await publicService.submitContact(formData);
-      setStatus({ type: 'success', message: res.message || 'Your enquiry has been saved successfully.' });
+      setStatus({ type: 'success', message: res.message || 'Inquiry submitted successfully.' });
       form.reset();
     } catch (err) {
-      setStatus({ type: 'error', message: err.message || 'Failed to submit enquiry. Please try again.' });
+      setStatus({ type: 'error', message: err.message || 'Failed to submit inquiry. Please check your inputs.' });
     } finally {
       setSubmitting(false);
     }
   }
 
-  const contactInfo = [
-    { icon: Mail, label: 'Email Address', value: companyConfig.email, href: `mailto:${companyConfig.email}` },
-    { icon: Phone, label: 'Direct Phone', value: companyConfig.phone, href: `tel:${companyConfig.phone}` },
-    { icon: MapPin, label: 'Headquarters', value: `${companyConfig.location} (${companyConfig.work})`, href: null }
-  ];
-
   return (
     <>
       <PageHeader
-        eyebrow="Contact Us"
-        title="Tell us what you want to build."
-        text="Web application, enterprise backend system, database optimization, AI integration, or custom software — start the conversation with NEXTGEM."
+        eyebrow="Get In Touch"
+        title="Let's build software that lasts."
+        text="Whether you have an upcoming web application, microservice project, or database optimization challenge, our team is ready to help."
       />
 
-      <section className="section container split contact">
+      <section className="section container split">
         <div>
-          <h2>Get in touch.</h2>
-          <p style={{ marginTop: '10px', marginBottom: '25px' }}>
-            Have a project in mind, an architectural challenge, or a potential collaboration? Our engineering leadership responds to inquiries within 24 business hours.
-          </p>
+          <label className="section-label">Direct Communication</label>
+          <h2>Discuss your project requirement with us.</h2>
 
-          {contactInfo.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div className="contact-line" key={item.label}>
-                <div className="contact-line-icon">
-                  <Icon size={20} />
-                </div>
-                <div>
-                  <small>{item.label}</small>
-                  {item.href ? (
-                    <a href={item.href}>
-                      {item.value}
-                    </a>
-                  ) : (
-                    <b>{item.value}</b>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+          <div className="contact-info">
+            <div>
+              <Mail size={18} />
+              <span>
+                <strong>Email Us:</strong> <a href={`mailto:${companyConfig.email}`}>{companyConfig.email}</a>
+              </span>
+            </div>
+            <div>
+              <MapPin size={18} />
+              <span>
+                <strong>Location:</strong> {companyConfig.location}
+              </span>
+            </div>
+            <div>
+              <Clock size={18} />
+              <span>
+                <strong>Working Model:</strong> {companyConfig.work}
+              </span>
+            </div>
+          </div>
         </div>
 
         <form onSubmit={handleSubmit} encType="multipart/form-data">
@@ -85,12 +77,12 @@ export function Contact() {
 
           <label>
             Your Full Name *
-            <input name="name" required placeholder="e.g. Rahul Sharma" maxLength={100} />
+            <input name="name" required placeholder="Jane Smith" maxLength={100} />
           </label>
 
           <label>
-            Business / Work Email *
-            <input type="email" name="email" required placeholder="rahul@company.com" maxLength={150} />
+            Work Email Address *
+            <input type="email" name="email" required placeholder="jane@company.com" maxLength={150} />
           </label>
 
           <label>
@@ -100,32 +92,32 @@ export function Contact() {
 
           <label>
             Company / Organization (Optional)
-            <input name="company" placeholder="e.g. NextGen Enterprises Ltd." maxLength={150} />
+            <input name="company" placeholder="Acme Software Inc." maxLength={100} />
           </label>
 
           <label>
-            Subject / Inquiry Scope *
-            <input name="subject" required placeholder="e.g. Enterprise Web Application Development" maxLength={200} />
+            Project Subject / Topic *
+            <input name="subject" required placeholder="Web Application Development & Cloud Deployment" maxLength={150} />
           </label>
 
           <label>
-            Project Details & Technical Goals *
+            Project Details / Message *
             <textarea
               name="message"
               rows={5}
               required
-              placeholder="Describe your technical requirements, expected deliverables, timeline, and tech preferences..."
-              maxLength={5000}
+              placeholder="Describe your goals, tech stack preferences, timeline, and requirements..."
+              maxLength={3000}
             />
           </label>
 
           <label>
-            Requirement Document / RFP (PDF, DOC, DOCX - Max 5MB, Optional)
-            <input name="resume" type="file" accept=".pdf,.doc,.docx" />
+            Optional Project Requirements Document (PDF, DOC, DOCX - Max 5MB)
+            <input name="attachment" type="file" accept=".pdf,.doc,.docx" />
           </label>
 
           <button type="submit" className="btn" disabled={submitting}>
-            {submitting ? 'Submitting...' : <><Send size={16} /> Send Inquiry</>}
+            {submitting ? 'Sending Inquiry...' : 'Submit Inquiry'}
           </button>
         </form>
       </section>

@@ -30,9 +30,9 @@ export function Projects() {
   return (
     <>
       <PageHeader
-        eyebrow="Portfolio & Products"
-        title="Work published by NEXTGEM."
-        text="Real-world engineering projects and products published directly from our administrative system."
+        eyebrow="Portfolio & Case Studies"
+        title="Engineering work published by NEXTGEM."
+        text="Real-world software engineering projects and products published directly from our administration platform."
       />
 
       <section className="section container">
