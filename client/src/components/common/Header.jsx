@@ -44,10 +44,12 @@ export function Header() {
               {link.label}
             </NavLink>
           ))}
-          <ThemeToggle />
-          <Link to="/contact" className="btn small">
-            Get in touch <ArrowRight size={14} />
-          </Link>
+          <div className="nav-actions">
+            <ThemeToggle />
+            <Link to="/contact" className="btn small">
+              Get in touch <ArrowRight size={14} />
+            </Link>
+          </div>
         </nav>
       </div>
     </header>

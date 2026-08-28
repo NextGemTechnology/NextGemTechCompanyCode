@@ -32,83 +32,11 @@ body {
    INTERACTIVE CURSOR ANIMATION & GLOW SYSTEM
    =================================================== */
 
-/* Ambient Cursor Spotlight Glow (Follows cursor across the whole screen) */
-.cursor-spotlight-glow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 1;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(
-    circle,
-    var(--purple-glow) 0%,
-    rgba(157, 81, 255, 0.12) 30%,
-    rgba(245, 158, 11, 0.05) 50%,
-    transparent 70%
-  );
-  opacity: 0.65;
-  mix-blend-mode: screen;
-  will-change: transform, width, height, opacity;
-  transition: width 0.35s var(--ease-spring), height 0.35s var(--ease-spring), opacity 0.35s ease;
-}
-
-.cursor-spotlight-glow.hovered {
-  width: 640px;
-  height: 640px;
-  opacity: 0.88;
-  background: radial-gradient(
-    circle,
-    var(--purple-glow) 0%,
-    rgba(157, 81, 255, 0.18) 35%,
-    rgba(245, 158, 11, 0.08) 55%,
-    transparent 75%
-  );
-}
-
-:root[data-theme='light'] .cursor-spotlight-glow {
-  opacity: 0.4;
-  mix-blend-mode: multiply;
-  background: radial-gradient(
-    circle,
-    rgba(124, 34, 232, 0.16) 0%,
-    rgba(217, 119, 6, 0.08) 40%,
-    transparent 70%
-  );
-}
-
-:root[data-theme='light'] .cursor-spotlight-glow.hovered {
-  opacity: 0.55;
-  width: 600px;
-  height: 600px;
-}
-
-/* Custom Interactive Cursor Dot & Ring */
-.cursor-interactive-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--gold);
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 10px var(--gold), 0 0 20px var(--purple);
-  will-change: transform, width, height, border, background-color;
-  transition: width 0.22s var(--ease-spring), height 0.22s var(--ease-spring), border 0.22s ease, background-color 0.22s ease;
-}
-
-.cursor-interactive-dot.hovered {
-  width: 32px;
-  height: 32px;
-  background: rgba(245, 158, 11, 0.08);
-  border: 1.5px solid var(--gold);
-  box-shadow: 0 0 16px var(--gold-glow);
+/* Disable neon cursor spotlight overlays for clean corporate look */
+.cursor-spotlight-glow,
+.cursor-interactive-dot,
+.cursor-interactive-ring {
+  display: none !important;
 }
 
 /* ===================================================
