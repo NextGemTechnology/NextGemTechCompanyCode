@@ -27,10 +27,21 @@ app.use(
     origin: (origin, callback) => {
       // Allow requests with no origin (mobile apps, curl, server-to-server)
       if (!origin) return callback(null, true);
-      if (config.clientUrls.includes(origin) || config.clientUrls.includes('*')) {
+
+      const isAllowed =
+        config.clientUrls.includes('*') ||
+        config.clientUrls.includes(origin) ||
+        origin.endsWith('.web.app') ||
+        origin.endsWith('.firebaseapp.com') ||
+        origin.includes('localhost') ||
+        origin.includes('127.0.0.1');
+
+      if (isAllowed) {
         return callback(null, true);
       }
-      return callback(new Error(`CORS policy violation: Origin '${origin}' is not allowed.`));
+
+      console.warn(`⚠️ [CORS Warning] Blocked request from origin: ${origin}`);
+      return callback(null, false);
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],

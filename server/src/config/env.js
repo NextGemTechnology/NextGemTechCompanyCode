@@ -25,7 +25,7 @@ export const config = {
   isProduction: process.env.NODE_ENV === 'production',
   port: parseInt(process.env.PORT, 10) || 5000,
   mongoUri: process.env.MONGO_URI,
-  clientUrls: (process.env.CLIENT_URL || 'http://localhost:5173,http://localhost:8080')
+  clientUrls: (process.env.CLIENT_URL || 'http://localhost:5173,http://localhost:8080,https://nextgem-technology.web.app,https://nextgem-technology.firebaseapp.com')
     .split(',')
     .map(url => url.trim())
     .filter(Boolean),

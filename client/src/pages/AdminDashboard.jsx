@@ -55,7 +55,7 @@ export function AdminDashboard() {
 
   useEffect(() => {
     document.title = `Admin Dashboard | ${companyConfig.name}`;
-    loadDashboard();
+    loadAllData();
   }, []);
 
   function showMessage(type, message) {
@@ -65,12 +65,47 @@ export function AdminDashboard() {
     }, 4000);
   }
 
+  async function loadAllData() {
+    setLoading(true);
+    try {
+      console.log('🔍 [AdminDashboard] Initiating full data load...');
+      const [dashRes, projRes, contRes, appRes, subRes] = await Promise.allSettled([
+        adminService.getDashboard(token),
+        adminService.getProjects(token),
+        adminService.getContacts(token),
+        adminService.getApplications(token),
+        adminService.getSubscribers(token)
+      ]);
+
+      if (dashRes.status === 'fulfilled') setDashboardData(dashRes.value);
+      if (projRes.status === 'fulfilled') setProjects(projRes.value?.projects || []);
+      if (contRes.status === 'fulfilled') setContacts(contRes.value?.contacts || []);
+      if (appRes.status === 'fulfilled') setApplications(appRes.value?.applications || []);
+      if (subRes.status === 'fulfilled') setSubscribers(subRes.value?.subscribers || []);
+
+      console.log('✅ [AdminDashboard] All data loaded successfully:', {
+        counts: dashRes.status === 'fulfilled' ? dashRes.value?.counts : null,
+        projects: projRes.status === 'fulfilled' ? projRes.value?.projects?.length : 0,
+        contacts: contRes.status === 'fulfilled' ? contRes.value?.contacts?.length : 0,
+        applications: appRes.status === 'fulfilled' ? appRes.value?.applications?.length : 0,
+        subscribers: subRes.status === 'fulfilled' ? subRes.value?.subscribers?.length : 0
+      });
+    } catch (err) {
+      console.error('❌ [AdminDashboard] Load all data error:', err);
+      showMessage('error', err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   async function loadDashboard() {
     setLoading(true);
     try {
       const res = await adminService.getDashboard(token);
       setDashboardData(res);
+      console.log('✅ [AdminDashboard] Dashboard summary loaded:', res.counts);
     } catch (err) {
+      console.error('❌ [AdminDashboard] Error loading summary:', err);
       showMessage('error', err.message);
     } finally {
       setLoading(false);
@@ -82,7 +117,9 @@ export function AdminDashboard() {
     try {
       const res = await adminService.getProjects(token);
       setProjects(res.projects || []);
+      console.log('✅ [AdminDashboard] Projects loaded:', res.projects?.length);
     } catch (err) {
+      console.error('❌ [AdminDashboard] Error loading projects:', err);
       showMessage('error', err.message);
     } finally {
       setLoading(false);
@@ -94,7 +131,9 @@ export function AdminDashboard() {
     try {
       const res = await adminService.getContacts(token);
       setContacts(res.contacts || []);
+      console.log('✅ [AdminDashboard] Contacts loaded:', res.contacts?.length);
     } catch (err) {
+      console.error('❌ [AdminDashboard] Error loading contacts:', err);
       showMessage('error', err.message);
     } finally {
       setLoading(false);
@@ -106,7 +145,9 @@ export function AdminDashboard() {
     try {
       const res = await adminService.getApplications(token);
       setApplications(res.applications || []);
+      console.log('✅ [AdminDashboard] Applications loaded:', res.applications?.length);
     } catch (err) {
+      console.error('❌ [AdminDashboard] Error loading applications:', err);
       showMessage('error', err.message);
     } finally {
       setLoading(false);
@@ -118,7 +159,9 @@ export function AdminDashboard() {
     try {
       const res = await adminService.getSubscribers(token);
       setSubscribers(res.subscribers || []);
+      console.log('✅ [AdminDashboard] Subscribers loaded:', res.subscribers?.length);
     } catch (err) {
+      console.error('❌ [AdminDashboard] Error loading subscribers:', err);
       showMessage('error', err.message);
     } finally {
       setLoading(false);
@@ -127,7 +170,7 @@ export function AdminDashboard() {
 
   function handleTabChange(tab) {
     setActiveTab(tab);
-    if (tab === 'dashboard') loadDashboard();
+    if (tab === 'dashboard') loadAllData();
     if (tab === 'projects') loadProjects();
     if (tab === 'contacts') loadContacts();
     if (tab === 'applications') loadApplications();
