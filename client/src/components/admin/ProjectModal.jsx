@@ -11,8 +11,8 @@ export function ProjectModal({ isOpen, project, token, onClose, onSaved }) {
     technologies: '',
     liveUrl: '',
     githubUrl: '',
-    status: 'In Development',
-    visibility: 'draft',
+    status: 'Production',
+    visibility: 'published',
     featured: false
   });
   const [imageFile, setImageFile] = useState(null);
@@ -28,8 +28,8 @@ export function ProjectModal({ isOpen, project, token, onClose, onSaved }) {
         technologies: Array.isArray(project.technologies) ? project.technologies.join(', ') : '',
         liveUrl: project.liveUrl || '',
         githubUrl: project.githubUrl || '',
-        status: project.status || 'In Development',
-        visibility: project.visibility || 'draft',
+        status: project.status || 'Production',
+        visibility: project.visibility || 'published',
         featured: !!project.featured
       });
     } else {
@@ -40,8 +40,8 @@ export function ProjectModal({ isOpen, project, token, onClose, onSaved }) {
         technologies: '',
         liveUrl: '',
         githubUrl: '',
-        status: 'In Development',
-        visibility: 'draft',
+        status: 'Production',
+        visibility: 'published',
         featured: false
       });
     }
