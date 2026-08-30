@@ -1,10 +1,23 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Github, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, Github } from 'lucide-react';
 import { PageHeader } from '../components/common/PageHeader.jsx';
 import { LoadingSpinner } from '../components/common/LoadingSpinner.jsx';
 import { companyConfig } from '../config/site.config.js';
 import { publicService } from '../services/public.service.js';
 import { getAssetUrl } from '../utils/helpers.js';
+
+const defaultShowcaseProjects = [
+  {
+    _id: 'flagship-hiremind-ai',
+    title: 'HireMind-AI Enterprise Suite',
+    shortDescription: 'AI-driven candidate screening, automated recruitment pipelines, and enterprise HR workflow platform.',
+    description: 'HireMind-AI is NEXTGEM TECHNOLOGY flagship talent acquisition platform built with Java Spring Boot microservices, React + Vite web frontend, and intelligent AI candidate summarization.',
+    status: 'Production',
+    technologies: ['React 18', 'Vite', 'Java Spring Boot', 'Node.js', 'MongoDB', 'Docker', 'AI Agents'],
+    liveUrl: 'https://nextgem-technology.web.app/products',
+    githubUrl: 'https://github.com/NextGemTechnology/NextGemTechCompanyCode'
+  }
+];
 
 export function Projects() {
   const [projects, setProjects] = useState([]);
@@ -17,11 +30,15 @@ export function Projects() {
     publicService
       .getProjects()
       .then((res) => {
-        if (res.projects) {
+        if (res.projects && res.projects.length > 0) {
           setProjects(res.projects);
+        } else {
+          setProjects(defaultShowcaseProjects);
         }
       })
-      .catch(() => {})
+      .catch(() => {
+        setProjects(defaultShowcaseProjects);
+      })
       .finally(() => {
         setLoading(false);
       });
@@ -32,6 +49,8 @@ export function Projects() {
     if (url.startsWith('http://') || url.startsWith('https://')) return url;
     return `https://${url}`;
   };
+
+  const displayProjects = projects.length > 0 ? projects : defaultShowcaseProjects;
 
   return (
     <>
@@ -44,17 +63,24 @@ export function Projects() {
       <section className="section container">
         {loading ? (
           <LoadingSpinner text="Fetching published projects..." />
-        ) : projects.length === 0 ? (
-          <div className="empty">
-            <h2>No public projects published yet.</h2>
-            <p>Projects published by our administration team will automatically appear here once created in Admin Dashboard.</p>
-          </div>
         ) : (
           <div className="projects">
-            {projects.map((project) => (
-              <article key={project._id}>
-                {project.imageUrl && (
+            {displayProjects.map((project) => (
+              <article key={project._id || project.title}>
+                {project.imageUrl ? (
                   <img src={getAssetUrl(project.imageUrl)} alt={project.title} loading="lazy" />
+                ) : (
+                  <div className="project-placeholder-image" style={{
+                    height: '180px',
+                    background: 'var(--panel)',
+                    borderRadius: 'var(--radius-md)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    border: '1px solid var(--line)'
+                  }}>
+                    <strong style={{ color: 'var(--primary)', fontSize: '18px' }}>{project.title}</strong>
+                  </div>
                 )}
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
