@@ -3,6 +3,7 @@ import Contact from '../models/Contact.js';
 import Application from '../models/Application.js';
 import Subscriber from '../models/Subscriber.js';
 import { uploadToStorage, deleteFromStorage } from '../services/storageService.js';
+import { notifySubscribersNewProject } from '../services/emailService.js';
 
 export async function getDashboard(req, res, next) {
   try {
@@ -84,6 +85,10 @@ export async function createProject(req, res, next) {
       createdBy: req.admin._id
     });
 
+    if (project.visibility === 'published') {
+      notifySubscribersNewProject(project).catch(err => console.error('Email Broadcast Error:', err));
+    }
+
     res.status(201).json({
       success: true,
       message: 'Project created successfully.',
@@ -138,6 +143,10 @@ export async function updateProject(req, res, next) {
 
     await project.save();
 
+    if (project.visibility === 'published') {
+      notifySubscribersNewProject(project).catch(err => console.error('Email Broadcast Error:', err));
+    }
+
     res.json({
       success: true,
       message: 'Project updated successfully.',
@@ -159,6 +168,10 @@ export async function toggleProjectVisibility(req, res, next) {
 
     project.visibility = project.visibility === 'published' ? 'draft' : 'published';
     await project.save();
+
+    if (project.visibility === 'published') {
+      notifySubscribersNewProject(project).catch(err => console.error('Email Broadcast Error:', err));
+    }
 
     res.json({
       success: true,
