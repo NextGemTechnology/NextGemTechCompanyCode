@@ -3,10 +3,10 @@ import mongoose from 'mongoose';
 import Project from './models/Project.js';
 
 const dbURIs = [
-  'mongodb+srv://nextgemtechno_db_user:jBOsmiII2IypDUcs@cluster0.ywxtkrl.mongodb.net/test?retryWrites=true&w=majority',
+  process.env.MONGO_URI,
   'mongodb+srv://nextgemtechno_db_user:jBOsmiII2IypDUcs@cluster0.ywxtkrl.mongodb.net/nextgemtechnology?retryWrites=true&w=majority',
-  'mongodb+srv://nextgemtechno_db_user:jBOsmiII2IypDUcs@cluster0.ywxtkrl.mongodb.net/?retryWrites=true&w=majority'
-];
+  'mongodb+srv://nextgemtechno_db_user:jBOsmiII2IypDUcs@cluster0.ywxtkrl.mongodb.net/test?retryWrites=true&w=majority'
+].filter(Boolean);
 
 async function seedAllDatabases() {
   for (const uri of dbURIs) {
@@ -16,13 +16,13 @@ async function seedAllDatabases() {
       console.log('✅ Connected to Atlas DB.');
 
       const projectData = {
-        title: 'HireMind-AI Enterprise Suite',
-        shortDescription: 'AI-driven candidate screening, automated recruitment pipelines, and enterprise HR workflow platform.',
-        description: 'HireMind-AI is NEXTGEM TECHNOLOGY flagship talent acquisition platform built with Java Spring Boot microservices, React + Vite web frontend, and intelligent AI candidate summarization.',
-        technologies: ['React 18', 'Vite', 'Java Spring Boot', 'Node.js', 'MongoDB', 'Docker', 'AI Agents'],
-        liveUrl: 'https://nextgem-technology.web.app/products',
+        title: 'WorldTours - Travel & Hospitality Platform',
+        shortDescription: 'Completed multi-modal travel platform for booking Hotels, Flights, Buses, and Trains with seamless Razorpay payment integration.',
+        description: 'WorldTours (worldtours.com) is an enterprise travel booking web application engineered and owned by NEXTGEM-TECHNOLOGY. Features multi-service search, interactive booking engines, real-time availability, and instant Razorpay checkout.',
+        technologies: ['React', 'Razorpay Payment Gateway', 'JavaScript', 'REST APIs', 'Firebase Hosting', 'Responsive UI'],
+        liveUrl: 'https://worldtours-app.web.app',
         githubUrl: 'https://github.com/NextGemTechnology/NextGemTechCompanyCode',
-        status: 'Production',
+        status: 'Available',
         visibility: 'published',
         featured: true
       };
@@ -31,13 +31,13 @@ async function seedAllDatabases() {
 
       if (!existing) {
         await Project.create(projectData);
-        console.log('🎉 Published Project Created successfully!');
+        console.log('🎉 Published WorldTours Project Created successfully!');
       } else {
         existing.visibility = 'published';
-        existing.status = 'Production';
-        existing.liveUrl = 'https://nextgem-technology.web.app/products';
+        existing.status = 'Available';
+        existing.liveUrl = 'https://worldtours-app.web.app';
         await existing.save();
-        console.log('✅ Updated existing project to Published status!');
+        console.log('✅ Updated existing WorldTours project to Published status!');
       }
 
       await mongoose.disconnect();

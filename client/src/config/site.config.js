@@ -11,6 +11,20 @@ export const companyConfig = {
   desc: 'NEXTGEM-TECHNOLOGY is a technology startup focused on scalable enterprise web applications, Java Spring Boot systems, React experiences, AI integration and automation, query optimization, database performance and custom software.'
 };
 
+export const productsCatalog = [
+  {
+    id: 'worldtours',
+    title: 'WorldTours Travel & Hospitality Platform',
+    domain: 'worldtours.com',
+    liveUrl: 'https://worldtours-app.web.app',
+    status: 'Available',
+    category: 'Travel & E-Commerce',
+    tagline: 'Book Hotels, Flights, Buses, & Trains',
+    desc: 'Full-featured online travel booking portal engineered by NEXTGEM-TECHNOLOGY. Enables users to explore, compare, and instantly book hotels, flights, inter-city buses, and train journeys with integrated Razorpay payment processing.',
+    technologies: ['React', 'JavaScript', 'Razorpay Payment Gateway', 'REST APIs', 'Firebase Hosting', 'Responsive UI']
+  }
+];
+
 export const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/about', label: 'About' },

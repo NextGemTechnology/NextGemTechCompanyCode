@@ -83,8 +83,8 @@ export function Home() {
       {/* Stats Ribbon */}
       <section className="container stats">
         {[
+          ['Live', 'WorldTours Platform'],
           ['2026', 'Founded & Launched'],
-          ['Beta', 'HireMind-AI Platform'],
           ['100%', 'Remote & Distributed'],
           ['Full Stack', 'End-to-End Delivery']
         ].map(([stat, label]) => (
@@ -150,28 +150,39 @@ export function Home() {
         </div>
       </section>
 
-      {/* Flagship Product: HireMind-AI */}
+      {/* Flagship Product: WorldTours */}
       <section className="section container product">
         <div>
-          <label className="section-label">Flagship Product</label>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
+            <span className="badge status-production">Available &bull; Live in Production</span>
+          </div>
           <h2>
-            HireMind-<span>AI</span>
+            WorldTours &bull; <span>Travel Platform</span>
           </h2>
           <p>
-            Our beta-stage AI recruitment and talent platform engineered with an enterprise Java Spring Boot backend and React + Vite frontend.
+            Our completed online travel and hospitality platform engineered by NEXTGEM-TECHNOLOGY. Book Hotels, Flights, Buses, and Trains with seamless Razorpay payment gateway checkout.
           </p>
-          <div style={{ marginTop: '20px', marginBottom: '25px' }}>
-            <Link className="btn" to="/products">
-              Explore HireMind-AI <ArrowRight size={16} />
+          <div style={{ marginTop: '20px', marginBottom: '25px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            <a
+              className="btn"
+              href="https://worldtours-app.web.app"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Launch WorldTours App &rarr;
+            </a>
+            <Link className="btn ghost" to="/products">
+              View Product Overview
             </Link>
           </div>
         </div>
         <div className="terminal">
           {[
-            ['Frontend Architecture', 'React 18 + Vite + Modern CSS Tokens'],
-            ['Backend Infrastructure', 'Java Spring Boot & JPA / Hibernate'],
-            ['Cloud Architecture', 'Microservice-Ready & Containerized'],
-            ['Release Status', 'Active Beta Platform']
+            ['Platform Status', 'Available & Live in Production'],
+            ['Live Domain', 'worldtours-app.web.app'],
+            ['Payment Gateway', 'Integrated Razorpay SDK (checkout.js)'],
+            ['Booking Verticals', 'Hotels, Flights, Buses, Trains'],
+            ['Ownership & Rights', 'Copyrighted by NEXTGEM-TECHNOLOGY']
           ].map(([k, v]) => (
             <div key={k}>
               <small>{k}</small>

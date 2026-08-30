@@ -65,7 +65,7 @@ export function Footer() {
           <h4>Company</h4>
           <Link to="/about">About Us</Link>
           <Link to="/services">Engineering Services</Link>
-          <Link to="/products">HireMind-AI Platform</Link>
+          <Link to="/products">WorldTours Platform</Link>
           <Link to="/projects">Client Projects</Link>
           <Link to="/careers">Remote Careers</Link>
           <Link to="/contact">Get in Touch</Link>
