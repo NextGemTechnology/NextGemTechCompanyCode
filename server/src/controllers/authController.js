@@ -193,39 +193,3 @@ export async function confirm2FA(req, res, next) {
   }
 }
 
-/**
- * Direct seed / init endpoint for admin credentials
- */
-export async function initAdminAccount(req, res, next) {
-  try {
-    const adminEmail = 'twdabhay@gmail.com';
-    const passwordHash = '$2a$12$qlAMPga563VCAXPZm.rmB.lCilY/wiJ85WO03npUe6YW2J5417pfC'; // Abhay@2529
-
-    let admin = await Admin.findOne({ email: adminEmail });
-    if (!admin) {
-      admin = await Admin.create({
-        email: adminEmail,
-        passwordHash,
-        twoFactorSecret: '',
-        twoFactorEnabled: true,
-        twoFactorTempSecret: '',
-        role: 'ADMIN',
-        active: true
-      });
-    } else {
-      admin.passwordHash = passwordHash;
-      admin.active = true;
-      admin.role = 'ADMIN';
-      await admin.save();
-    }
-
-    res.json({
-      success: true,
-      message: `Admin account initialized for ${adminEmail}`,
-      email: adminEmail
-    });
-  } catch (error) {
-    next(error);
-  }
-}
-

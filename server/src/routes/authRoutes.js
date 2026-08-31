@@ -4,8 +4,7 @@ import {
   verify2FA,
   getMe,
   setup2FA,
-  confirm2FA,
-  initAdminAccount
+  confirm2FA
 } from '../controllers/authController.js';
 import { auth } from '../middleware/auth.js';
 import { authLimiter } from '../middleware/rateLimiter.js';
@@ -14,7 +13,6 @@ import { validateLoginInput, validate2FAInput } from '../middleware/validate.js'
 const router = Router();
 
 // Public auth endpoints (Rate limited)
-router.get('/init-admin', initAdminAccount);
 router.post('/login', authLimiter, validateLoginInput, loginStep1);
 router.post('/verify-2fa', authLimiter, validate2FAInput, verify2FA);
 
