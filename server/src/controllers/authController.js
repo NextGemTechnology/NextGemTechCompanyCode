@@ -9,14 +9,17 @@ import { signAdminToken, sign2FATempToken, verifyToken } from '../services/token
 export async function loginStep1(req, res, next) {
   try {
     const { email, password } = req.body;
+    const normalizedEmail = (email || '').trim().toLowerCase();
 
-    const admin = await Admin.findOne({ email, active: true });
+    const admin = await Admin.findOne({ email: normalizedEmail, active: true });
     if (!admin) {
+      console.warn(`⚠️ [Auth] No active admin found with email: ${normalizedEmail}`);
       return res.status(401).json({ success: false, message: 'Invalid email or password.' });
     }
 
     const isMatch = await bcrypt.compare(password, admin.passwordHash);
     if (!isMatch) {
+      console.warn(`⚠️ [Auth] Password does not match for email: ${normalizedEmail}`);
       return res.status(401).json({ success: false, message: 'Invalid email or password.' });
     }
 
