@@ -67,19 +67,15 @@
   letter-spacing: 0.05em;
 }
 
-/* Admin Dashboard Layout */
-.admin {
-  display: grid;
-  grid-template-columns: 78px 1fr;
-  gap: 32px;
-  align-items: start;
-  padding: 40px 0 90px;
-  position: relative;
-  transition: grid-template-columns 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-}
+/* ==========================================================================
+   Admin Full-Screen Layout & Screen-Edge Fixed Sidebar
+   ========================================================================== */
 
-.admin.sidebar-pinned {
-  grid-template-columns: 260px 1fr;
+.admin-viewport-layout {
+  min-height: 100vh;
+  position: relative;
+  background: var(--bg);
+  width: 100%;
 }
 
 /* Mobile top bar for admin */
@@ -87,11 +83,12 @@
   display: none;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
-  margin-top: 20px;
+  padding: 12px 18px;
   background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 70px;
+  z-index: 90;
 }
 
 .admin-current-section-badge {
@@ -105,90 +102,110 @@
   border: 1px solid var(--line);
 }
 
-/* Sidebar Aside Container */
-.admin-aside {
-  position: sticky;
-  top: 95px;
-  width: 78px;
-  padding: 18px 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+/* ==========================================================================
+   Screen-Edge Fixed Sidebar (Docked at left: 0 of screen)
+   ========================================================================== */
+
+.admin-fixed-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 76px;
+  height: 100vh;
   background: var(--panel);
+  border-right: 1px solid var(--line);
+  padding: 20px 12px;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-sm);
-  z-index: 50;
+  z-index: 120;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
   transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
               box-shadow 0.28s ease,
-              border-color 0.28s ease,
-              padding 0.28s ease;
+              background 0.28s ease;
+  overflow-x: hidden;
+  overflow-y: auto;
+  user-select: none;
   backdrop-filter: blur(20px);
 }
 
-/* Expanded state (hover or pinned) */
-.admin-aside.expanded {
-  width: 260px;
-  padding: 20px 16px;
-  border-color: var(--line-hover);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+/* When expanded (hovered or pinned) */
+.admin-fixed-sidebar.expanded {
+  width: 270px;
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.35);
+  background: color-mix(in srgb, var(--panel) 96%, black 4%);
 }
 
-/* Hover-only float overlay when not pinned */
-.admin:not(.sidebar-pinned) .admin-aside.expanded {
-  position: absolute;
-  top: 40px;
-  left: 0;
-  z-index: 80;
-}
-
-/* Top bar inside sidebar (Brand + Pin button) */
+/* Sidebar Top Bar (Logo + Pin Toggle) */
 .sidebar-top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
+  min-height: 44px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
-  gap: 8px;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   overflow: hidden;
 }
 
 .sidebar-logo-img {
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   object-fit: cover;
+  flex-shrink: 0;
 }
 
 .sidebar-brand-name {
   font-weight: 800;
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: 0.06em;
   color: var(--gold);
   white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+}
+
+.admin-fixed-sidebar.expanded .sidebar-brand-name {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
 }
 
 .panel-pin-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
   border-radius: var(--radius-sm);
   background: var(--bg2);
   border: 1px solid var(--line);
   color: var(--text-secondary);
   cursor: pointer;
   transition: var(--transition-fast);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+.admin-fixed-sidebar.expanded .panel-pin-btn {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
 }
 
 .panel-pin-btn:hover {
@@ -204,35 +221,32 @@
 }
 
 /* Admin Profile */
-.admin-aside .admin-profile {
+.admin-fixed-sidebar .admin-profile {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 4px 14px;
-  margin-bottom: 14px;
+  padding: 8px 4px 16px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--line);
   overflow: hidden;
-}
-
-.admin-aside.collapsed .admin-profile {
-  justify-content: center;
-  padding: 4px 0 12px;
+  flex-shrink: 0;
 }
 
 .admin-avatar {
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
   border-radius: 50%;
   background: var(--purple-subtle);
   border: 1px solid var(--purple-glow);
   color: var(--purple-hover);
   font-weight: 800;
-  font-size: 15px;
+  font-size: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  flex-shrink: 0;
 }
 
 .admin-avatar .online-indicator {
@@ -250,6 +264,16 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+}
+
+.admin-fixed-sidebar.expanded .admin-details {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
 }
 
 .admin-details b {
@@ -267,12 +291,13 @@
   font-weight: 600;
 }
 
-/* Nav Buttons */
+/* Sidebar Nav */
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
+  flex: 1;
 }
 
 .sidebar-nav button {
@@ -280,23 +305,30 @@
   align-items: center;
   gap: 14px;
   width: 100%;
+  min-height: 46px;
   border: 1px solid transparent;
   background: none;
   color: var(--text-secondary);
-  padding: 12px 14px;
+  padding: 10px 12px;
   border-radius: var(--radius-sm);
   text-align: left;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition-fast);
   white-space: nowrap;
   overflow: hidden;
+  position: relative;
 }
 
-.admin-aside.collapsed .sidebar-nav button {
+.nav-icon-wrap {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 12px 0;
+  flex-shrink: 0;
 }
 
 .sidebar-nav button:hover {
@@ -312,10 +344,10 @@
 }
 
 .sidebar-nav button.logout-btn {
-  margin-top: 14px;
+  margin-top: auto;
   border-top: 1px solid var(--line);
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-  padding-top: 14px;
+  padding-top: 16px;
   color: var(--danger);
 }
 
@@ -324,11 +356,40 @@
 }
 
 .nav-text {
-  transition: opacity 0.2s ease;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
 }
 
-.admin-aside.collapsed .nav-text {
-  display: none;
+.admin-fixed-sidebar.expanded .nav-text {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   Main Content Area (To the right of screen-edge sidebar)
+   ========================================================================== */
+
+.admin-main-wrapper {
+  margin-left: 76px;
+  min-height: 100vh;
+  width: calc(100% - 76px);
+  transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+              width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 40px 36px 90px;
+}
+
+.admin-viewport-layout.sidebar-pinned .admin-main-wrapper {
+  margin-left: 270px;
+  width: calc(100% - 270px);
+}
+
+.admin-main-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 /* Admin Main Content */

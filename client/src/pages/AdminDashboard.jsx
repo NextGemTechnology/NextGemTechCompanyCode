@@ -250,7 +250,7 @@ export function AdminDashboard() {
   }
 
   return (
-    <div className="container">
+    <div className={`admin-viewport-layout ${isSidebarExpanded ? 'sidebar-expanded' : ''} ${sidebarPinned ? 'sidebar-pinned' : ''}`}>
       {/* Mobile Top Bar */}
       <div className="admin-mobile-top-bar">
         <button
@@ -276,123 +276,121 @@ export function AdminDashboard() {
         />
       )}
 
-      <section className={`admin ${isSidebarExpanded ? 'sidebar-expanded' : ''} ${sidebarPinned ? 'sidebar-pinned' : ''}`}>
-        {/* Sidebar Panel with Hover & Pin Toggle */}
-        <aside
-          ref={sidebarRef}
-          className={`admin-aside ${isSidebarExpanded ? 'expanded' : 'collapsed'} ${sidebarPinned ? 'pinned' : ''}`}
-          onMouseEnter={() => setSidebarHovered(true)}
-          onMouseLeave={() => setSidebarHovered(false)}
-        >
-          <div className="sidebar-top-bar">
-            <div className="sidebar-brand">
-              <img src="/nextgem-logo.jpg" alt="NEXTGEM Admin" className="sidebar-logo-img" />
-              {isSidebarExpanded && <span className="sidebar-brand-name">NEXTGEM</span>}
-            </div>
-            <button
-              type="button"
-              className={`panel-pin-btn ${sidebarPinned ? 'active' : ''}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                setSidebarPinned((prev) => !prev);
-              }}
-              title={sidebarPinned ? 'Unpin side panel (auto-hide on mouse leave)' : 'Pin side panel open (keep open)'}
-              aria-label={sidebarPinned ? 'Unpin side panel' : 'Pin side panel open'}
-            >
-              {sidebarPinned ? <PanelLeftClose size={18} /> : <PanelLeft size={18} />}
-            </button>
+      {/* Fixed to Screen Left Edge Sidebar */}
+      <aside
+        ref={sidebarRef}
+        className={`admin-fixed-sidebar ${isSidebarExpanded ? 'expanded' : 'collapsed'} ${sidebarPinned ? 'pinned' : ''}`}
+        onMouseEnter={() => setSidebarHovered(true)}
+        onMouseLeave={() => setSidebarHovered(false)}
+      >
+        <div className="sidebar-top-bar">
+          <div className="sidebar-brand">
+            <img src="/nextgem-logo.jpg" alt="NEXTGEM Admin" className="sidebar-logo-img" />
+            <span className="sidebar-brand-name">NEXTGEM</span>
           </div>
+          <button
+            type="button"
+            className={`panel-pin-btn ${sidebarPinned ? 'active' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSidebarPinned((prev) => !prev);
+            }}
+            title={sidebarPinned ? 'Unpin side panel (auto-hide on mouse leave)' : 'Pin side panel open (keep open)'}
+            aria-label={sidebarPinned ? 'Unpin side panel' : 'Pin side panel open'}
+          >
+            {sidebarPinned ? <PanelLeftClose size={18} /> : <PanelLeft size={18} />}
+          </button>
+        </div>
 
-          <div className="admin-profile">
-            <div className="admin-avatar">
-              <span>{(admin?.email || 'A')[0].toUpperCase()}</span>
-              <span className="online-indicator" />
-            </div>
-            {isSidebarExpanded && (
-              <div className="admin-details">
-                <b title={admin?.email || 'Administrator'}>{admin?.email || 'Administrator'}</b>
-                <span>Role: {admin?.role || 'ADMIN'}</span>
-              </div>
-            )}
+        <div className="admin-profile">
+          <div className="admin-avatar">
+            <span>{(admin?.email || 'A')[0].toUpperCase()}</span>
+            <span className="online-indicator" />
           </div>
+          <div className="admin-details">
+            <b title={admin?.email || 'Administrator'}>{admin?.email || 'Administrator'}</b>
+            <span>Role: {admin?.role || 'ADMIN'}</span>
+          </div>
+        </div>
 
-          <nav className="sidebar-nav">
-            <button
-              type="button"
-              className={activeTab === 'dashboard' ? 'active' : ''}
-              onClick={() => handleTabChange('dashboard')}
-              title="Dashboard"
-            >
-              <LayoutDashboard size={18} />
-              <span className="nav-text">Dashboard</span>
-            </button>
+        <nav className="sidebar-nav">
+          <button
+            type="button"
+            className={activeTab === 'dashboard' ? 'active' : ''}
+            onClick={() => handleTabChange('dashboard')}
+            title="Dashboard"
+          >
+            <div className="nav-icon-wrap"><LayoutDashboard size={19} /></div>
+            <span className="nav-text">Dashboard</span>
+          </button>
 
-            <button
-              type="button"
-              className={activeTab === 'projects' ? 'active' : ''}
-              onClick={() => handleTabChange('projects')}
-              title="Projects"
-            >
-              <FolderGit2 size={18} />
-              <span className="nav-text">Projects</span>
-            </button>
+          <button
+            type="button"
+            className={activeTab === 'projects' ? 'active' : ''}
+            onClick={() => handleTabChange('projects')}
+            title="Projects"
+          >
+            <div className="nav-icon-wrap"><FolderGit2 size={19} /></div>
+            <span className="nav-text">Projects</span>
+          </button>
 
-            <button
-              type="button"
-              className={activeTab === 'contacts' ? 'active' : ''}
-              onClick={() => handleTabChange('contacts')}
-              title="Inquiries"
-            >
-              <Inbox size={18} />
-              <span className="nav-text">Inquiries</span>
-            </button>
+          <button
+            type="button"
+            className={activeTab === 'contacts' ? 'active' : ''}
+            onClick={() => handleTabChange('contacts')}
+            title="Inquiries"
+          >
+            <div className="nav-icon-wrap"><Inbox size={19} /></div>
+            <span className="nav-text">Inquiries</span>
+          </button>
 
-            <button
-              type="button"
-              className={activeTab === 'applications' ? 'active' : ''}
-              onClick={() => handleTabChange('applications')}
-              title="Applications"
-            >
-              <FileText size={18} />
-              <span className="nav-text">Applications</span>
-            </button>
+          <button
+            type="button"
+            className={activeTab === 'applications' ? 'active' : ''}
+            onClick={() => handleTabChange('applications')}
+            title="Applications"
+          >
+            <div className="nav-icon-wrap"><FileText size={19} /></div>
+            <span className="nav-text">Applications</span>
+          </button>
 
-            <button
-              type="button"
-              className={activeTab === 'subscribers' ? 'active' : ''}
-              onClick={() => handleTabChange('subscribers')}
-              title="Subscribers"
-            >
-              <Users size={18} />
-              <span className="nav-text">Subscribers</span>
-            </button>
+          <button
+            type="button"
+            className={activeTab === 'subscribers' ? 'active' : ''}
+            onClick={() => handleTabChange('subscribers')}
+            title="Subscribers"
+          >
+            <div className="nav-icon-wrap"><Users size={19} /></div>
+            <span className="nav-text">Subscribers</span>
+          </button>
 
-            <button
-              type="button"
-              className={activeTab === 'security' ? 'active' : ''}
-              onClick={() => handleTabChange('security')}
-              title="Security & 2FA"
-            >
-              <ShieldCheck size={18} />
-              <span className="nav-text">Security & 2FA</span>
-            </button>
+          <button
+            type="button"
+            className={activeTab === 'security' ? 'active' : ''}
+            onClick={() => handleTabChange('security')}
+            title="Security & 2FA"
+          >
+            <div className="nav-icon-wrap"><ShieldCheck size={19} /></div>
+            <span className="nav-text">Security & 2FA</span>
+          </button>
 
-            <button type="button" className="logout-btn" onClick={logout} title="Sign Out">
-              <LogOut size={18} />
-              <span className="nav-text">Sign Out</span>
-            </button>
-          </nav>
-        </aside>
+          <button type="button" className="logout-btn" onClick={logout} title="Sign Out">
+            <div className="nav-icon-wrap"><LogOut size={19} /></div>
+            <span className="nav-text">Sign Out</span>
+          </button>
+        </nav>
+      </aside>
 
-        {/* Content Area */}
-        <div
-          className="admin-content"
-          onClick={() => {
-            if (sidebarPinned && window.innerWidth <= 992) {
-              setSidebarPinned(false);
-            }
-          }}
-        >
+      {/* Main Content Area - Positioned to the right of fixed sidebar */}
+      <main
+        className="admin-main-wrapper"
+        onClick={() => {
+          if (sidebarPinned) {
+            setSidebarPinned(false);
+          }
+        }}
+      >
+        <div className="admin-main-container">
           {feedback.message && (
             <div
               className={feedback.type === 'success' ? 'ok-msg' : 'err-msg'}
@@ -787,7 +785,7 @@ export function AdminDashboard() {
             </>
           )}
         </div>
-      </section>
+      </main>
 
       {/* Project Modal */}
       <ProjectModal
